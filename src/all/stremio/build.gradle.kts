@@ -6,7 +6,7 @@ plugins {
 
 extension {
     name = "Stremio"
-    versionCode = 2
+    versionCode = 3
     contentWarning = ContentWarning.MIXED
     torrent = true
 }

@@ -818,8 +818,8 @@ class Stremio : Source() {
         )
 
         val isValidAddon: (String) -> Boolean = {
-            it.endsWith("/manifest.json") &&
-                (it.startsWith("stremio://") || it.startsWith("http"))
+            val path = it.replace("stremio://", "https://").toHttpUrlOrNull()?.encodedPath
+            path?.endsWith("manifest.json", true) ?: false
         }
         screen.addEditTextPreference(
             key = ADDONS_KEY,
