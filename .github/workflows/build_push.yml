@@ -101,7 +101,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           cd repo
-          pip install protobuf
+          python -m pip install --user --upgrade protobuf
           python -u ../master/.github/scripts/publish-repo.py "$GITHUB_SHA"
           git config --global user.email "action@github.com"
           git config --global user.name "GitHub Action"
